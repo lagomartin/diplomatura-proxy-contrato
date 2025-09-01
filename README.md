@@ -14,5 +14,18 @@ El proyecto incluye:
 
 1. Clona el repositorio.
 2. Instala las dependencias con npm:
-   ```bash
+   bash
    npm install
+3. Iniciar la red local de Hardhat:
+   bash
+   npx hardhat node
+4. Ejecutar los tests:
+   bash
+   npx hardhat test
+5. Desplegar el contrato (V1):
+   bash
+   npx hardhat run scripts/deploy-box.js --network localhost
+6. Actualizar el contrato (V2):
+Antes de ejecutar, asegúrate de actualizar la dirección del proxy en el archivo scripts/upgrade-box.js.
+   bash
+   npx hardhat run scripts/upgrade-box.js --network localhost
