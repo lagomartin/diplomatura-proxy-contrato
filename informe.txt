@@ -1,0 +1,7 @@
+Informe Breve del Proyecto
+
+* **Decisiones de Diseño**: Se optó por el patrón **Transparent Proxy** implementado por OpenZeppelin [cite: 28] debido a su robustez, seguridad y clara separación de roles administrativos. El uso de Hardhat y la librería `hardhat-upgrades` facilitó la gestión del ciclo de vida del proxy de forma segura[cite: 7].
+
+* **Riesgos Identificados**: El riesgo más crítico en los contratos actualizables es la **colisión del layout de almacenamiento (storage layout)**[cite: 6]. Si en una nueva versión del contrato se modifica el orden, tipo o se elimina una variable de estado existente, el proxy podría interpretar los datos de forma incorrecta, llevando a la corrupción del estado[cite: 31].
+
+* **Mitigaciones**: Para mitigar este riesgo, se utilizó la librería `@openzeppelin/hardhat-upgrades`[cite: 34]. Esta herramienta **valida automáticamente la compatibilidad del storage layout** antes de permitir una actualización, previniendo despliegues peligrosos. Adicionalmente, se siguió la buena práctica de solo añadir nuevas variables al final y nunca alterar las existentes[cite: 32].
